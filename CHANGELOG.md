@@ -2,6 +2,64 @@
 
 All notable changes to `attune-help` are documented here.
 
+## 0.12.0 — 2026-07-06
+
+The shim-sunset minor. Removes the authoring re-export shims on the
+schedule announced in 0.11.0, and ships the retrieval-quality and
+session-storage work that has been on `main` since late June.
+
+### Removed (BREAKING — announced in 0.11.0)
+
+- **The deprecated authoring shims are gone**: `attune_help.manifest`,
+  `attune_help.staleness`, `attune_help.freshness`, and
+  `attune_help.freshness.symbols` no longer exist (removal promised for
+  the next minor after 0.11.0, target 2026-07-07). Import from
+  `attune_author.*` instead — the modules moved there in 0.11.0
+  unchanged. Importing the old paths now raises `ModuleNotFoundError`.
+- **The `[authoring]` extra is removed** — it existed only to keep the
+  shims resolving. `pip install attune-help[authoring]` will no longer
+  install `attune-author`; depend on `attune-author` directly if you
+  use the authoring surface.
+- The `test-no-authoring-extra` CI job is retired (both CI paths are
+  identical without the extra); `test_zero_dep_install.py` now guards
+  that the removed module paths *stay* removed.
+
+### Added
+
+- **`BackendSessionStorage`** — KV-backed `SessionStorage`: inject any
+  key/value backend (`stash`/`retrieve`) for cross-host session
+  continuity. Same schema, TTL, and legacy migration as
+  `LocalFileStorage`; backend errors never propagate (reads fall back,
+  writes log-and-continue). No new required deps — ADR-002 intact. (#12)
+- **Plugin quickstart template** — RAG-retrievable quickstart for
+  getting started with the attune-ai plugin, with its path-keyed
+  summary entry so it surfaces in retrieval without a corpus
+  regeneration. (#18)
+
+### Fixed
+
+- **Retrieval quality: overall P@1 lifted to 75.1%** on the fixture
+  corpus, restoring comfortable headroom above the 73% regression gate,
+  by strengthening owner template summaries to lead with the exact
+  vocabulary their queries use (ranking fix — recall was already 83%).
+  (#20, #21)
+- `LocalFileStorage` tests no longer touch the real home directory
+  (session-dir isolation + a leak-guard test). (#16, #17)
+
+### Changed
+
+- Model references in templates/scripts migrated from dated snapshots
+  to stable aliases. (#11)
+- Zero-dep install tests build their venvs with `uv venv` (stdlib
+  `ensurepip` is unreliable on some CPython builds). (#14)
+
+### Internal
+
+- Coverage uploads to Codecov (#10); pre-commit parity with attune-ai
+  (#19); Claude Code session hooks, drift-guard, and the
+  spec-status-integrity hook vendored from attune-ai canonical
+  (#13, #15).
+
 ## 0.11.1 — 2026-05-25
 
 ### Fixed

@@ -249,15 +249,18 @@ only the transport (a backend key instead of a file) differs. Backend
 errors never propagate into the runtime: reads fall back to defaults,
 writes log-and-continue.
 
-## Staleness Detection
+## Staleness Detection (moved to attune-author)
 
-`attune-help` tracks whether your help templates are up to date with
-your source code using SHA-256 hashes stored in template frontmatter.
-
-### Basic usage
+Staleness tracking — manifest loading, SHA-256 + semantic hashing, and
+freshness symbol extraction — moved to
+[`attune-author`](https://pypi.org/project/attune-author/) in 0.11.0.
+The deprecated `attune_help.manifest` / `staleness` / `freshness`
+re-export shims were removed in 0.12.0; import from `attune_author.*`
+directly:
 
 ```python
-from attune_help import load_manifest, check_staleness
+from attune_author.manifest import load_manifest
+from attune_author.staleness import check_staleness
 
 manifest = load_manifest(".help")
 report = check_staleness(manifest, help_dir=".help", project_root=".")
@@ -266,36 +269,13 @@ for entry in report.stale_features:
     print(f"{entry} is stale — regenerate with attune-ai")
 ```
 
-### Semantic hashing (v0.10+)
-
-For pure-Python features, `compute_source_hash` automatically uses
-**semantic hashing**: only public-symbol *contracts* (parameters, return
-types, decorators, base classes) contribute to the hash. Docstring
-edits, body rewrites, and formatter passes (`black`, `ruff`) are
-ignored. This eliminates spurious template regenerations when nothing
-meaningful changed.
-
-```python
-from attune_help import compute_source_hash, compute_semantic_hash
-from attune_help.manifest import Feature
-
-feat = Feature(name="auth", description="", files=["src/auth/**"])
-
-# compute_source_hash uses semantic hashing automatically for .py-only features
-hash1, files = compute_source_hash(feat, project_root=".")
-
-# Call compute_semantic_hash directly when you need the semantic hash
-# regardless of file mix (e.g. for reporting)
-hash2, files = compute_semantic_hash(feat, project_root=".")
-```
-
-Mixed-content features (Python + Jinja, YAML, etc.) and features with
-syntax errors in their source files fall back to byte-level SHA
-automatically — no configuration required.
+Semantic hashing (contract-only hashes for pure-Python features) is
+documented in the attune-author README.
 
 ### Corpus validation
 
-A 3-sweep validation harness ships in `scripts/validate_against_corpus.py`:
+A 3-sweep validation harness ships in `scripts/validate_against_corpus.py`
+(a maintainer tool — requires `attune-author` installed):
 
 ```bash
 # Validate against any repo with a .help/features.yaml

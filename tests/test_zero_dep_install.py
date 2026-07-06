@@ -4,8 +4,8 @@ Spins up a fresh venv with only ``python-frontmatter`` installed, installs
 attune-help via ``--no-deps``, and asserts:
 
 (a) ``import attune_help`` succeeds.
-(b) ``import attune_help.manifest`` fails with a helpful ImportError
-    that mentions the ``authoring`` extra.
+(b) the authoring shims removed in 0.12.0 (``attune_help.manifest`` /
+    ``staleness`` / ``freshness``) stay removed.
 
 This guards the architectural contract documented in ``tech.md``
 ADR-002. Marked ``slow`` because it creates a real venv.
@@ -79,7 +79,7 @@ def test_attune_help_imports_without_authoring_extra(tmp_path: Path) -> None:
     reason="venv layout differs on Windows; covered on Linux/macOS",
 )
 @pytest.mark.parametrize(
-    "shim_module",
+    "removed_module",
     [
         "attune_help.manifest",
         "attune_help.staleness",
@@ -87,19 +87,21 @@ def test_attune_help_imports_without_authoring_extra(tmp_path: Path) -> None:
         "attune_help.freshness.symbols",
     ],
 )
-def test_shim_imports_fail_helpfully_without_authoring(tmp_path: Path, shim_module: str) -> None:
+def test_removed_shims_stay_removed(tmp_path: Path, removed_module: str) -> None:
+    """The 0.11.x deprecation shims were removed in 0.12.0 — guard reintroduction."""
     py = _make_venv(tmp_path / "venv")
     _install(py, "python-frontmatter")
     _install(py, "--no-deps", "-e", str(REPO_ROOT))
 
     result = subprocess.run(
-        [str(py), "-c", f"import {shim_module}"],
+        [str(py), "-c", f"import {removed_module}"],
         capture_output=True,
         text=True,
     )
     assert (
         result.returncode != 0
-    ), f"{shim_module} imported without [authoring]: it should have raised"
-    assert "authoring" in result.stderr, (
-        f"{shim_module} ImportError did not mention 'authoring' extra: " f"{result.stderr}"
+    ), f"{removed_module} still importable: the 0.12.0 removal has regressed"
+    assert "ModuleNotFoundError" in result.stderr, (
+        f"{removed_module} failed with something other than ModuleNotFoundError: "
+        f"{result.stderr}"
     )
