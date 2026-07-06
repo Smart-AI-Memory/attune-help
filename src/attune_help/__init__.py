@@ -36,12 +36,9 @@ __all__ = [
     "get_preamble",
 ]
 
-# Manifest, staleness, and freshness moved to attune-author. Importing
-# them through ``attune_help.*`` still works via the deprecated shims
-# in this package (they emit ``DeprecationWarning`` on first import).
-# The shims are not eagerly imported here so that a plain
-# ``import attune_help`` stays warning-free during the deprecation
-# window.
+# Manifest, staleness, and freshness moved to attune-author in 0.11.0;
+# the deprecated ``attune_help.*`` re-export shims were removed in
+# 0.12.0. Import from ``attune_author.*`` directly.
 
 try:
     from importlib.metadata import version

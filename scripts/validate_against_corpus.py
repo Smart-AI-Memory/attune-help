@@ -31,9 +31,10 @@ from pathlib import Path
 # Allow running from repo root without installing
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from attune_help.freshness.symbols import SymbolExtractor, SymbolRecord
-from attune_help.manifest import load_manifest
-from attune_help.staleness import _collect_matched_files, compute_semantic_hash
+# Maintainer tool: requires attune-author (not a runtime dep of attune-help).
+from attune_author.freshness.symbols import SymbolExtractor, SymbolRecord
+from attune_author.manifest import load_manifest
+from attune_author.staleness import _collect_matched_files, compute_semantic_hash
 
 _EXTRACTOR = SymbolExtractor()
 

@@ -3,16 +3,11 @@
 ## Running locally
 
 ```bash
-# Full suite (requires the deprecated authoring shims to resolve)
-pip install -e ".[dev,authoring]"
-pytest
-
-# Zero-dep contract: shim tests skip via pytest.importorskip
+# Full suite
 pip install -e ".[dev]"
 pytest
 
 # With coverage (matches CI's ubuntu x py3.11 cell)
-pip install -e ".[dev,authoring]"
 pytest --cov --cov-report=term-missing
 ```
 
@@ -50,6 +45,6 @@ Pass 2 will revisit thresholds and target those areas if needed.
 - **`tests/test_storage_protocol.py`** — reusable mixin verifying the
   `SessionStorage` Protocol contract. New backends (Redis, DB) inherit
   from `StorageProtocolTester` and override `_make_storage()`.
-- **`tests/test_authoring_shims.py`** — verifies the deprecated re-export
-  shims still resolve correctly while the `[authoring]` extra is
-  installed. Sunset 2026-07-07.
+- The deprecated authoring re-export shims (and `tests/test_authoring_shims.py`)
+  were removed in 0.12.0; `test_zero_dep_install.py` now guards that the
+  removed module paths stay removed.
