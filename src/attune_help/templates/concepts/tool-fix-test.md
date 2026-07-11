@@ -2,7 +2,7 @@
 type: concept
 name: tool-fix-test
 tags: [testing, debugging, fixes]
-aliases: [CI pipeline failing, failing CI build, ci failure, fix failing pipeline, broken pipeline tests]
+aliases: [CI pipeline failing, failing CI build, ci failure, fix failing pipeline, broken pipeline tests, suite is red, red test suite, tests are red, red after merge, broken after merge, figure out failures, figure out why tests fail, diagnose test failures, diagnose failures, blocking my merges, blocking merges, merges blocked, fix broken suite]
 source: plugin/skills/fix-test/SKILL.md
 ---
 

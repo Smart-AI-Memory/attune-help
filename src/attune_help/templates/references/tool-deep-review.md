@@ -4,7 +4,7 @@ subtype: tabular
 name: tool-deep-review
 category: tool
 tags: [mcp, tool, workflow]
-aliases: [end-to-end review, PR review before merging, comprehensive code review, thorough review, deep dive review]
+aliases: [end-to-end review, PR review before merging, comprehensive code review, thorough review, deep dive review, before I ship, go over branch, review the branch, everything before ship, review before shipping, audit before landing, audit touched files, touched files review, look at every file, every changed file, look before landing, review every file, every file before landing]
 source: src/attune/mcp/tool_schemas.py
 ---
 

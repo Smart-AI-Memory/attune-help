@@ -2,7 +2,7 @@
 type: concept
 name: tool-planning
 tags: [planning, architecture, design]
-aliases: [plan a feature, architect a feature, design new feature, sprint planning, scope work tasks, feature roadmap]
+aliases: [plan a feature, architect a feature, design new feature, sprint planning, scope work tasks, feature roadmap, design before code, design pass, design pass before code, design phase, design before writing code, what to tackle next, tackle next sprint, tackle this week, next sprint tackle, next two weeks, two-week plan, plan the next sprint, tasks for next sprint, break into pieces, break work into pieces, upcoming work]
 source: plugin/skills/planning/SKILL.md
 ---
 

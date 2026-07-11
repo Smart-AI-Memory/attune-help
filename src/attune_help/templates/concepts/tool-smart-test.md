@@ -2,6 +2,7 @@
 type: concept
 name: tool-smart-test
 tags: [testing, coverage, generation]
+aliases: [safety nets, build safety nets, safety net for code, untouched module, untouched code, untested code, shore up coverage, shore up tests, functions need assertions, assertions for functions, missing tests, test coverage gaps, no tests yet, code with no tests]
 source: plugin/skills/smart-test/SKILL.md
 ---
 

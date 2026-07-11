@@ -4,7 +4,7 @@ subtype: tabular
 name: tool-doc-orchestrator
 category: tool
 tags: [mcp, tool, workflow]
-aliases: [orchestrate documentation workflow, doc pipeline, coordinate documentation updates, documentation maintenance]
+aliases: [orchestrate documentation workflow, doc pipeline, coordinate documentation updates, documentation maintenance, wire up readme jobs, wire up readme tasks, wire up readme flow, wire up doc pipeline, readme jobs as one, readme tasks back-to-back, readme jobs across repo, readme tasks across repo, readme jobs across modules, run readme tasks, run readme jobs, reference material jobs, reference material tasks, tasks in sequence, jobs in sequence, readme pipeline, documentation flow, documentation sequence, chain doc tasks, sequence doc jobs]
 source: src/attune/mcp/tool_schemas.py
 ---
 

@@ -2,7 +2,7 @@
 type: concept
 name: tool-release-prep
 tags: [release, publishing, ci]
-aliases: [publish to PyPI, PyPI release, cut a release, ship a version, package publishing]
+aliases: [publish to PyPI, PyPI release, cut a release, ship a version, package publishing, before pushing, before pushing out, before release, push to users, push to the world, push code out, push package, push out the release, ship to production, ship to users, release gate, release checklist, version bump, tag a release]
 source: plugin/skills/release-prep/SKILL.md
 ---
 

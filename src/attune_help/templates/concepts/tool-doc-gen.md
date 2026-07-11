@@ -2,6 +2,7 @@
 type: concept
 name: tool-doc-gen
 tags: [documentation, docstrings, readme]
+aliases: [spin up docs, spin up an explainer, explainer for module, module explainer, explain my module, explain functions, annotate functions, describe functions, human-readable docs, human form docs, module documentation]
 source: plugin/skills/doc-gen/SKILL.md
 ---
 
