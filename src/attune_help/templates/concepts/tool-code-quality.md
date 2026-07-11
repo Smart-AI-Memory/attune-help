@@ -2,6 +2,7 @@
 type: concept
 name: tool-code-quality
 tags: [review, quality, linting, skill]
+aliases: [once-over module, give once-over, module once-over, quick once-over, evaluate craftsmanship, evaluate code changes, code craftsmanship, raise the bar, raise code bar, raise quality bar, clean module, keep code clean, module clean code, code health check, polish code]
 source: plugin/skills/code-quality/SKILL.md
 ---
 

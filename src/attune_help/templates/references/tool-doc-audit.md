@@ -4,7 +4,7 @@ subtype: tabular
 name: tool-doc-audit
 category: tool
 tags: [mcp, tool, workflow]
-aliases: [stale documentation, stale docs, outdated documentation, find stale docs]
+aliases: [stale documentation, stale docs, outdated documentation, find stale docs, readme lies, readme is wrong, readme about app, readme bits wrong, wrong about app, find places readme, no longer accurate, no longer accurate docs, no longer accurate guidance, guidance no longer accurate, out of date guidance]
 source: src/attune/mcp/tool_schemas.py
 ---
 

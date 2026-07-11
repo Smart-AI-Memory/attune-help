@@ -2,7 +2,7 @@
 type: concept
 name: tool-refactor-plan
 tags: [refactoring, complexity, code-smells]
-aliases: [technical debt, clean up code, code cleanup, messy codebase, code smells]
+aliases: [technical debt, clean up code, code cleanup, messy codebase, code smells, untangle module, untangle code, module untangle, rework tangled, rework module, tangled module, tangled code, accumulated junk, codebase junk, junk code, prune codebase, prune dead code, simplify gnarly, gnarly module, gnarly code, too many branches, nesting branches, module nesting, deep nesting]
 source: plugin/skills/refactor-plan/SKILL.md
 ---
 

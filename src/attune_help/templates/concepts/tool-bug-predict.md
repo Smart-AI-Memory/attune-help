@@ -2,7 +2,7 @@
 type: concept
 name: tool-bug-predict
 tags: [security, bugs, scanning]
-aliases: [risky code changes, identify files that break, runtime errors, spot bugs before deploy, risk assessment]
+aliases: [risky code changes, identify files that break, runtime errors, spot bugs before deploy, risk assessment, dangerous code, harmful patterns, weak points, fragile code, code landmines, danger zones, what could go wrong, silent failures, fails silently, hidden bugs, PR risk review, dangerous PR, diff risk, diff bite, worrisome code, shaky code, commit risk, production risk, code that bites, review risky changes, problem spots, find problem spots]
 source: plugin/skills/bug-predict/SKILL.md
 ---
 

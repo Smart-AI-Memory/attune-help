@@ -2,6 +2,7 @@
 type: concept
 name: tool-security-audit
 tags: [security, skill, workflow]
+aliases: [unsafe input, input handling, leaked credentials, leaked tokens, exposed secrets, attackers break in, attack surface, exploit surface, exploit code, security check, service compromised, compromised system, risky function calls, potentially attackable]
 source: plugin/skills/security-audit/SKILL.md
 ---
 
